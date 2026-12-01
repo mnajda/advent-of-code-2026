@@ -43,30 +43,23 @@ std::vector<Frequency> CountFrequencies(const Inputs& inputs)
     return counts | std::ranges::to<std::vector<Frequency>>();
 }
 
-std::size_t Multiply(const std::vector<Frequency>& frequencies)
+std::size_t Solve(const Inputs& inputs, auto&& comparator)
 {
+    auto frequencies = CountFrequencies(inputs);
+    std::ranges::sort(frequencies, comparator, [](const auto& pair) { return pair.second; });
+
     auto top_three = frequencies | std::views::take(3) | std::views::keys;
     return std::ranges::fold_left(top_three, 1, std::multiplies<>{});
 }
 
 void Part1(const Inputs& inputs)
 {
-    auto frequencies = CountFrequencies(inputs);
-    std::ranges::sort(frequencies, std::ranges::greater{}, [](const auto& pair) { return pair.second; });
-
-    const auto result = Multiply(frequencies);
-
-    std::cout << "Part 1 solution is " << result << '\n';
+    std::cout << "Part 1 solution is " << Solve(inputs, std::ranges::greater{}) << '\n';
 }
 
 void Part2(const Inputs& inputs)
 {
-    auto frequencies = CountFrequencies(inputs);
-    std::ranges::sort(frequencies, std::ranges::less{}, [](const auto& pair) { return pair.second; });
-
-    const auto result = Multiply(frequencies);
-
-    std::cout << "Part 1 solution is " << result << '\n';
+    std::cout << "Part 2 solution is " << Solve(inputs, std::ranges::less{}) << '\n';
 }
 
 int main(int argc, char** argv)
