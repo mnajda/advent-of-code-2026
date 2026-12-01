@@ -1,0 +1,5 @@
+input.txt
+build/
+input/
+.vscode/
+.cache/
