@@ -4,3 +4,4 @@ target/
 input/
 .vscode/
 .cache/
+.zig-cache/
